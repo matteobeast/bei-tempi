@@ -189,13 +189,14 @@ nav{position:sticky;top:0;width:100%;display:flex;justify-content:space-between;
 /* PRODUCT DETAIL */
 .pd-wrap{padding:56px 64px 84px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
 .pd-gallery{background:linear-gradient(160deg,#EDE1CC,#D8BE95);min-height:520px;display:flex;align-items:center;justify-content:center;position:relative}
-.pd-back{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-deep);display:inline-flex;align-items:center;gap:6px;margin-bottom:24px;font-weight:600}
-.pd-back:hover{color:var(--terracotta)}
+.pd-back{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:24px;font-weight:700;background:var(--gold);border:1px solid var(--gold);padding:13px 22px;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:all .25s}
+.pd-back:hover{background:var(--cognac);border-color:var(--cognac);color:#fff;transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.pd-back svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;fill:none}
 
 /* BACK BUTTON — shown on every inner page's dark hero, restores previous page via history */
-.back-btn{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;font-weight:600;background:none;border:none;padding:0}
-.back-btn:hover{color:var(--gold)}
-.back-btn svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none}
+.back-btn{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:24px;font-weight:700;background:var(--gold);border:1px solid var(--gold);padding:13px 22px;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:all .25s}
+.back-btn:hover{background:#fff;border-color:#fff;transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.back-btn svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;fill:none}
 .pd-tag{display:inline-block;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-deep);border:1px solid var(--gold);padding:4px 12px;margin-bottom:16px;font-weight:600}
 .pd-title{font-family:var(--serif);font-size:44px;color:var(--ink);font-weight:500;line-height:1.05}
 .pd-city{font-family:var(--serif);font-style:italic;color:var(--cognac);font-size:15px;margin-top:6px}
@@ -833,7 +834,7 @@ function openProduct(id){
       ${bagSVG(p.mb, {size:'lg'})}
     </div>
     <div>
-      <button class="pd-back" onclick="goBack()">← Torna alla Collezione</button>
+      <button class="pd-back" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>Torna alla Collezione</button>
       <div class="pd-tag">${p.tag}</div>
       <h1 class="pd-title">${p.name}</h1>
       <div class="pd-city">Ispirata a ${p.city}, dal ${'1987'.slice(0,4)}</div>
