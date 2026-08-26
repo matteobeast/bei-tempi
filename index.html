@@ -28,8 +28,8 @@
   --line:#E2D8C7;
   --serif:'Cormorant Garamond',serif;--sans:'Montserrat',sans-serif;--script:'Alex Brush',cursive
 }
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--parchment);color:var(--ink);font-size:14px;overflow-x:hidden}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{font-family:var(--sans);background:var(--parchment);color:var(--ink);font-size:14px;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
 button{font-family:inherit;border:none;background:none;cursor:pointer}
 a{cursor:pointer}
 ::selection{background:var(--gold);color:#fff}
@@ -55,9 +55,9 @@ a{cursor:pointer}
 .framed .fc3{bottom:14px;left:14px;border-right:none;border-top:none}
 
 /* NAV — always solid ink for reliable contrast on every page */
-nav{position:relative;width:100%;display:flex;justify-content:space-between;align-items:flex-start;padding:24px 48px;z-index:20;background:var(--ink);border-bottom:1px solid rgba(196,160,99,.18)}
+nav{position:sticky;top:0;width:100%;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(24px + env(safe-area-inset-top)) 48px 24px;z-index:100;background:var(--ink);border-bottom:1px solid rgba(196,160,99,.18)}
 .nav-brand-wrap{display:flex;flex-direction:column}
-.nav-brand{font-family:var(--script);font-size:46px;color:#fff;line-height:1;display:inline-flex;align-items:flex-start}
+.nav-brand{font-family:var(--script);font-size:46px;color:#fff;line-height:1;display:inline-flex;align-items:flex-start;text-shadow:0 0 18px rgba(196,160,99,.55),0 1px 3px rgba(0,0,0,.5)}
 .nav-brand sup{font-size:11px;font-family:var(--sans);position:relative;top:6px;left:3px;color:rgba(255,255,255,.75)}
 .nav-tagline{font-family:var(--serif);font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:8px;margin-left:2px}
 .nav-links{display:flex;gap:30px;align-items:center;padding-top:14px}
@@ -336,6 +336,12 @@ button{min-height:44px}
   .hero{min-height:calc(100svh - 64px);height:auto!important}
   .hero.small{min-height:300px;height:auto!important}
   .hero-content{position:relative!important;padding:72px 24px 56px!important;z-index:3}
+  .hero-bag{
+    right:-30px!important;left:auto!important;top:auto!important;bottom:0!important;
+    transform:none!important;width:150px!important;height:190px!important;
+    opacity:.32;z-index:1;pointer-events:none
+  }
+  .bag-svg-hero{width:150px!important}
   .hero-title{font-size:clamp(36px,10vw,54px)!important;line-height:1.02!important;
     overflow-wrap:anywhere;word-break:normal}
   .hero-sub{max-width:34rem;line-height:1.55!important}
