@@ -1,0 +1,9 @@
+{
+  "name": "Bei Tempi",
+  "short_name": "Bei Tempi",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#24201d",
+  "theme_color": "#24201d",
+  "description": "Pelletteria italiana dal 1987"
+}

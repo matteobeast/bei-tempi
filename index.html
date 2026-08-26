@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24201d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bei Tempi">
+<link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEI TEMPI — Pelletteria Italiana dal 1987</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#1A1714;--ink-soft:#2A231D;
+  --parchment:#FAF7F2;--cream:#F1E8D9;--paper:#FBF8F4;
+  --gold:#C4A063;          /* decorative accent — lines, borders, dark-bg text */
+  --gold-deep:#8A6526;     /* text on light backgrounds — AA contrast */
+  --cognac:#5C2A14;        /* deep readable brown on light bg */
+  --terracotta:#A8471F;    /* badges / stamps */
+  --muted:#5B5148;         /* body copy on light bg */
+  --paper-text:rgba(250,247,242,.86); /* body copy on dark bg */
+  --paper-text-dim:rgba(250,247,242,.62);
+  --line:#E2D8C7;
+  --serif:'Cormorant Garamond',serif;--sans:'Montserrat',sans-serif;--script:'Alex Brush',cursive
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--parchment);color:var(--ink);font-size:14px;overflow-x:hidden}
+button{font-family:inherit;border:none;background:none;cursor:pointer}
+a{cursor:pointer}
+::selection{background:var(--gold);color:#fff}
+
+.site{border-radius:12px;overflow:hidden;border:1px solid #D8CDBA;box-shadow:0 10px 46px rgba(20,14,8,0.2);position:relative}
+.page{display:none}
+.page.active{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* paper grain used sparingly on light sections */
+.grain{position:relative}
+.grain::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(90,70,40,.05) 1px,transparent 1px);background-size:3px 3px}
+
+.stitch{width:100%;height:1px;background-image:linear-gradient(to right,var(--gold) 0,var(--gold) 6px,transparent 6px,transparent 12px);background-size:12px 1px;opacity:.6}
+
+/* CORNER FRAME — signature motif, evokes an old photograph mount */
+.framed{position:relative}
+.framed::before,.framed::after,.framed .fc2,.framed .fc3{content:'';position:absolute;width:22px;height:22px;border:1px solid var(--gold);opacity:.8}
+.framed::before{top:14px;left:14px;border-right:none;border-bottom:none}
+.framed::after{bottom:14px;right:14px;border-left:none;border-top:none}
+.framed .fc2{top:14px;right:14px;border-left:none;border-bottom:none}
+.framed .fc3{bottom:14px;left:14px;border-right:none;border-top:none}
+
+/* NAV — always solid ink for reliable contrast on every page */
+nav{position:relative;width:100%;display:flex;justify-content:space-between;align-items:flex-start;padding:24px 48px;z-index:20;background:var(--ink);border-bottom:1px solid rgba(196,160,99,.18)}
+.nav-brand-wrap{display:flex;flex-direction:column}
+.nav-brand{font-family:var(--script);font-size:46px;color:#fff;line-height:1;display:inline-flex;align-items:flex-start}
+.nav-brand sup{font-size:11px;font-family:var(--sans);position:relative;top:6px;left:3px;color:rgba(255,255,255,.75)}
+.nav-tagline{font-family:var(--serif);font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:8px;margin-left:2px}
+.nav-links{display:flex;gap:30px;align-items:center;padding-top:14px}
+.nav-links a{font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.82);text-decoration:none;text-transform:uppercase;position:relative;padding-bottom:4px}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover::after,.nav-links a.active-link::after{width:100%}
+.nav-links a:hover,.nav-links a.active-link{color:#fff}
+.nav-right{display:flex;align-items:center;gap:22px;padding-top:12px}
+.nav-cta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.nav-cta:hover{color:var(--gold)}
+.cart-btn{position:relative;display:flex;align-items:center;color:#fff}
+.cart-btn svg{width:19px;height:19px;stroke:#fff;stroke-width:1.4;fill:none}
+.cart-count{position:absolute;top:-8px;right:-10px;background:var(--terracotta);color:#fff;font-size:9px;line-height:1;min-width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:2px;font-family:var(--sans);font-weight:600}
+
+/* HERO */
+.hero{position:relative;height:600px;background:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero.small{height:250px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 50%,#2E2420 0%,#1A1714 70%)}
+.hero-texture{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 2px,rgba(196,160,99,0.04) 2px,rgba(196,160,99,0.04) 4px)}
+.hero-accent{position:absolute;right:0;top:0;width:45%;height:100%;background:linear-gradient(135deg,#2A1F18 0%,#3D2B1F 50%,#2A1F18 100%);clip-path:polygon(8% 0,100% 0,100% 100%,0% 100%)}
+.hero-bag{position:absolute;right:80px;top:53%;transform:translateY(-50%);width:220px;height:280px}
+.bag-body{position:absolute;bottom:0;width:200px;height:220px;background:linear-gradient(135deg,#6B3A1F 0%,#8B5030 30%,#7A4428 60%,#5C3018 100%);border-radius:8px 8px 4px 4px}
+.bag-flap{position:absolute;top:40px;width:200px;height:110px;background:linear-gradient(150deg,#7A4428 0%,#9B5C38 40%,#8B5030 70%,#6B3A20 100%);border-radius:8px 8px 80% 80%/8px 8px 40px 40px}
+.bag-clasp{position:absolute;top:132px;left:50%;transform:translateX(-50%);width:28px;height:18px;background:linear-gradient(to bottom,#D4A843,#B8892E);border-radius:3px}
+.bag-clasp::after{content:'';position:absolute;top:4px;left:50%;transform:translateX(-50%);width:12px;height:10px;border-radius:50%;background:linear-gradient(to bottom,#E8C060,#C49830)}
+.bag-handle{position:absolute;top:0;left:50%;transform:translateX(-50%);width:80px;height:50px;border:4px solid #7A4428;border-bottom:none;border-radius:40px 40px 0 0}
+.bag-stitch{position:absolute;bottom:6px;width:188px;left:6px;height:200px;border-radius:6px 6px 3px 3px;border:1px dashed rgba(255,220,150,.3)}
+.bag-shadow{position:absolute;bottom:-20px;left:10px;width:190px;height:30px;background:rgba(0,0,0,.4);border-radius:50%;filter:blur(10px)}
+
+.hero-content{position:relative;z-index:2;text-align:left;padding-left:80px;padding-right:280px;width:100%}
+.hero.small .hero-content{padding-right:80px}
+.hero-eyebrow{font-size:10px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:'';display:inline-block;width:30px;height:1px;background:var(--gold)}
+.hero-title{font-family:var(--serif);font-size:70px;font-weight:300;color:#fff;line-height:.97;letter-spacing:.01em;margin-bottom:0}
+.hero.small .hero-title{font-size:46px}
+.hero-title em{font-style:italic;color:#fff;opacity:.92}
+.hero-rule{width:280px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:24px 0}
+.hero-sub{font-family:var(--serif);font-size:17px;font-weight:300;color:var(--paper-text);line-height:1.6;font-style:italic;max-width:430px;margin-bottom:36px}
+.btn-primary{display:inline-block;padding:13px 32px;background:transparent;border:1px solid var(--gold);color:#fff;font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;transition:all .3s;margin-right:16px}
+.btn-primary:hover{background:var(--gold);color:var(--ink)}
+.btn-primary.on-light{color:var(--cognac);border-color:var(--cognac)}
+.btn-primary.on-light:hover{background:var(--cognac);color:#fff}
+.btn-ghost{display:inline-block;padding:13px 24px;color:var(--paper-text-dim);font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.btn-ghost:hover{color:#fff}
+
+/* STRIP */
+.strip{background:var(--ink);padding:11px 0;text-align:center;border-top:1px solid rgba(196,160,99,.25);border-bottom:1px solid rgba(196,160,99,.25)}
+.strip p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
+
+/* SECTION */
+.section{padding:76px 64px 0}
+.section-label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:12px;display:flex;align-items:center;gap:10px;font-weight:600}
+.section-label.on-dark{color:var(--gold)}
+.section-label::before{content:'';display:inline-block;width:24px;height:1px;background:var(--gold-deep)}
+.section-label.on-dark::before{background:var(--gold)}
+.section-title{font-family:var(--serif);font-size:42px;font-weight:300;color:var(--ink);line-height:1.1;margin-bottom:8px}
+.section-title.on-dark{color:#fff}
+.section-title em{font-style:italic;color:var(--cognac)}
+.section-title.on-dark em{color:var(--gold)}
+.section-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.link-more{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cognac);text-decoration:none;white-space:nowrap;font-weight:600}
+.link-more:hover{color:var(--terracotta)}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:48px;background:var(--line)}
+.product-card{background:var(--parchment);transition:transform .3s}
+.product-card:hover{transform:translateY(-4px);z-index:2}
+.product-img{height:260px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px;position:relative;overflow:hidden}
+.prod-bg-1{background:linear-gradient(160deg,#EDE1CC 0%,#DFC49F 100%)}
+.prod-bg-2{background:linear-gradient(160deg,#E4D9C9 0%,#CBB89C 100%)}
+.prod-bg-3{background:linear-gradient(160deg,#EAE0CC 0%,#D8BE95 100%)}
+.prod-bg-4{background:linear-gradient(160deg,#E7D6BC 0%,#CFA76F 100%)}
+.prod-bg-5{background:linear-gradient(160deg,#DFD5BE 0%,#C0AE85 100%)}
+.prod-bg-6{background:linear-gradient(160deg,#EBDFC9 0%,#D6BB8B 100%)}
+.product-info{padding:20px 24px;border-top:1px solid var(--line)}
+.product-name{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.product-desc{font-size:11px;color:var(--muted);letter-spacing:.03em;margin-bottom:12px;line-height:1.65}
+.product-price{font-family:var(--serif);font-size:18px;color:var(--cognac);font-style:italic;font-weight:600}
+.product-tag{display:inline-block;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-deep);border:1px solid var(--gold);padding:3px 10px;margin-top:8px;font-weight:600}
+
+.mini-bag{position:relative;width:120px;height:150px}
+.mb-body{position:absolute;bottom:0;width:120px;height:130px;border-radius:6px 6px 3px 3px}
+.mb-flap{position:absolute;top:20px;width:120px;height:70px;border-radius:6px 6px 60px 60px/6px 6px 30px 30px}
+.mb-handle{position:absolute;top:0;left:50%;transform:translateX(-50%);width:50px;height:35px;border:3px solid;border-bottom:none;border-radius:30px 30px 0 0}
+.mb-clasp{position:absolute;top:80px;left:50%;transform:translateX(-50%);width:18px;height:12px;border-radius:2px;background:linear-gradient(to bottom,#D4A843,#B8892E)}
+.mb1 .mb-body{background:linear-gradient(135deg,#5C3018,#8B5030)}.mb1 .mb-flap{background:linear-gradient(150deg,#7A4428,#9B5C38)}.mb1 .mb-handle{border-color:#6B3A1F}
+.mb2 .mb-body{background:linear-gradient(135deg,#2C2C2A,#4A4A46)}.mb2 .mb-flap{background:linear-gradient(150deg,#3A3A36,#555550)}.mb2 .mb-handle{border-color:#2C2C2A}
+.mb3 .mb-body{background:linear-gradient(135deg,#7A6B5A,#A89178)}.mb3 .mb-flap{background:linear-gradient(150deg,#8A7B6A,#B09888)}.mb3 .mb-handle{border-color:#7A6B5A}
+.mb4 .mb-body{background:linear-gradient(135deg,#8C2F1D,#B3552F)}.mb4 .mb-flap{background:linear-gradient(150deg,#9C3F27,#C36B3F)}.mb4 .mb-handle{border-color:#8C2F1D}
+.mb5 .mb-body{background:linear-gradient(135deg,#3A4A3E,#5C7062)}.mb5 .mb-flap{background:linear-gradient(150deg,#455A4A,#6C8272)}.mb5 .mb-handle{border-color:#3A4A3E}
+.mb6 .mb-body{background:linear-gradient(135deg,#4A3A2A,#6B5236)}.mb6 .mb-flap{background:linear-gradient(150deg,#5A4534,#7B6244)}.mb6 .mb-handle{border-color:#4A3A2A}
+.mini-bag.large{width:200px;height:250px;transform:scale(1.5)}
+
+/* BADGES */
+.new-badge{position:absolute;top:16px;right:16px;background:var(--terracotta);color:#fff;font-size:9px;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;font-weight:600}
+.wax-seal{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#C4551F,#8A3212 75%);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.3);flex-shrink:0}
+.wax-seal span{font-family:var(--script);font-size:26px;color:#F3D9B8;line-height:1}
+
+/* ABOUT */
+.about-section{background:var(--ink);padding:76px 64px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-text{font-family:var(--serif);font-size:16px;font-style:italic;color:var(--paper-text);line-height:1.8;margin-top:20px}
+.about-text.on-light{color:var(--muted)}
+.about-text p+p{margin-top:16px}
+.about-right{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.12)}
+.about-stat{background:#1A1714;padding:32px;text-align:center}
+.stat-num{font-family:var(--serif);font-size:48px;font-weight:300;color:var(--gold);line-height:1}
+.stat-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--paper-text-dim);margin-top:8px;font-weight:500}
+.about-right.on-light{background:var(--line)}
+.about-right.on-light .about-stat{background:var(--cream)}
+.about-right.on-light .stat-num{color:var(--cognac)}
+.about-right.on-light .stat-label{color:var(--muted)}
+
+/* PROCESS */
+.process{padding:76px 64px;background:var(--parchment)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:48px;background:var(--line)}
+.process-step{background:var(--parchment);padding:32px 26px}
+.process-num{font-family:var(--serif);font-size:15px;color:var(--gold-deep);font-style:italic;margin-bottom:18px;font-weight:600}
+.process-title{font-family:var(--serif);font-size:20px;color:var(--ink);margin-bottom:8px;font-weight:600}
+.process-desc{font-size:11.5px;color:var(--muted);line-height:1.7}
+
+/* VALUES */
+.values{padding:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;background:var(--cream)}
+.value-item{border-top:2px solid var(--gold);padding-top:20px}
+.value-icon{margin-bottom:14px}
+.value-icon svg{width:26px;height:26px;stroke:var(--cognac)}
+.value-title{font-family:var(--serif);font-size:22px;margin-bottom:8px;color:var(--ink);font-weight:600}
+.value-desc{font-size:12px;line-height:1.7;color:var(--muted)}
+
+/* PRODUCT DETAIL */
+.pd-wrap{padding:56px 64px 84px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.pd-gallery{background:linear-gradient(160deg,#EDE1CC,#D8BE95);min-height:520px;display:flex;align-items:center;justify-content:center;position:relative}
+.pd-back{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-deep);display:inline-flex;align-items:center;gap:6px;margin-bottom:24px;font-weight:600}
+.pd-back:hover{color:var(--terracotta)}
+.pd-tag{display:inline-block;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-deep);border:1px solid var(--gold);padding:4px 12px;margin-bottom:16px;font-weight:600}
+.pd-title{font-family:var(--serif);font-size:44px;color:var(--ink);font-weight:500;line-height:1.05}
+.pd-city{font-family:var(--serif);font-style:italic;color:var(--cognac);font-size:15px;margin-top:6px}
+.pd-price{font-family:var(--serif);font-size:26px;color:var(--cognac);font-style:italic;margin:20px 0;font-weight:600}
+.pd-desc{font-size:13px;line-height:1.85;color:var(--muted);max-width:460px;margin-bottom:24px}
+.pd-specs{list-style:none;margin-bottom:28px}
+.pd-specs li{font-size:12px;color:var(--ink-soft);padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.pd-specs li:last-child{border-bottom:1px solid var(--line)}
+.pd-specs li::before{content:'—';color:var(--gold-deep)}
+.pd-options{display:flex;gap:12px;margin-bottom:28px}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.swatch.selected{border-color:var(--cognac)}
+.pd-qty{display:flex;align-items:center;gap:0;border:1px solid var(--line);width:fit-content;margin-bottom:22px}
+.pd-qty button{width:34px;height:34px;font-size:16px;color:var(--cognac)}
+.pd-qty button:hover{background:var(--cream)}
+.pd-qty span{width:40px;text-align:center;font-family:var(--serif);font-size:15px}
+.pd-add{padding:15px 40px;background:var(--ink);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.pd-add:hover{background:var(--cognac)}
+.pd-added{display:none;font-size:11px;color:var(--terracotta);margin-top:14px;font-weight:600}
+.pd-added.show{display:block}
+
+/* CART */
+.cart-wrap{padding:56px 64px 84px;max-width:900px;margin:0 auto}
+.cart-item{display:grid;grid-template-columns:100px 1fr auto auto;gap:22px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.cart-item:last-of-type{border-bottom:1px solid var(--line)}
+.cart-thumb{width:100px;height:100px;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cart-name{font-family:var(--serif);font-size:19px;color:var(--ink);font-weight:600}
+.cart-meta{font-size:11px;color:var(--muted);margin-top:4px}
+.cart-remove{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta);margin-top:8px;font-weight:600}
+.cart-qty{display:flex;align-items:center;border:1px solid var(--line)}
+.cart-qty button{width:28px;height:28px;color:var(--cognac)}
+.cart-qty span{width:30px;text-align:center;font-size:13px}
+.cart-price{font-family:var(--serif);font-size:17px;color:var(--cognac);font-weight:600;white-space:nowrap}
+.cart-empty{text-align:center;padding:60px 0;font-family:var(--serif);font-size:20px;color:var(--muted);font-style:italic}
+.cart-summary{margin-top:36px;padding-top:24px;border-top:2px solid var(--ink);display:flex;justify-content:flex-end}
+.cart-summary-box{width:320px}
+.cart-row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:6px 0}
+.cart-total{display:flex;justify-content:space-between;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:600;padding-top:12px;border-top:1px solid var(--line);margin-top:8px}
+.cart-checkout-btn{width:100%;margin-top:22px;padding:16px;background:var(--ink);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.cart-checkout-btn:hover{background:var(--cognac)}
+
+/* CHECKOUT */
+.checkout-wrap{padding:56px 64px 84px;display:grid;grid-template-columns:1.15fr .85fr;gap:64px}
+.co-step{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:26px;font-weight:600}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--paper);padding:11px 12px;font-family:var(--sans);font-size:13px;color:var(--ink);outline:none;resize:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold-deep)}
+.co-divider{margin:30px 0 22px;font-family:var(--serif);font-size:20px;color:var(--ink);font-weight:600}
+.pay-tabs{display:flex;gap:10px;margin-bottom:20px}
+.pay-tab{flex:1;padding:12px;border:1px solid var(--line);text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pay-tab.selected{border-color:var(--ink);color:var(--ink);background:var(--cream)}
+.co-submit{width:100%;margin-top:8px;padding:16px;background:var(--ink);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.co-submit:hover{background:var(--cognac)}
+.co-secure{font-size:10px;color:var(--muted);text-align:center;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.order-summary{background:var(--cream);padding:32px;height:fit-content}
+.order-summary h3{font-family:var(--serif);font-size:20px;color:var(--ink);margin-bottom:20px;font-weight:600}
+.order-line{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);padding:9px 0;border-top:1px solid var(--line)}
+.order-line span:last-child{color:var(--cognac);font-weight:600}
+.order-total{display:flex;justify-content:space-between;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:600;padding-top:14px;margin-top:6px;border-top:2px solid var(--ink)}
+
+/* CONFIRMATION */
+.confirm-wrap{padding:100px 64px;text-align:center;max-width:560px;margin:0 auto}
+.confirm-seal{margin:0 auto 30px}
+.confirm-title{font-family:var(--serif);font-size:38px;color:var(--ink);margin-bottom:16px;font-weight:500}
+.confirm-title em{color:var(--cognac);font-style:italic}
+.confirm-text{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:8px}
+.confirm-order{font-family:var(--serif);font-size:16px;color:var(--cognac);font-style:italic;margin:18px 0 30px}
+
+/* CONTACT */
+.contact-wrap{padding:76px 64px 84px;display:grid;grid-template-columns:1.1fr 1fr;gap:64px;background:var(--parchment)}
+.contact-info{margin-top:28px}
+.contact-row{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.contact-row:last-child{border-bottom:1px solid var(--line)}
+.contact-label{width:110px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+.contact-val{font-family:var(--serif);font-size:16px;color:var(--ink);font-style:italic}
+.form{margin-top:28px;display:flex;flex-direction:column;gap:18px}
+.form-submit{align-self:flex-start;margin-top:10px;padding:13px 36px;background:var(--ink);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.form-submit:hover{background:var(--cognac)}
+.form-thanks{display:none;font-family:var(--serif);font-size:16px;font-style:italic;color:var(--cognac);margin-top:18px}
+.form-thanks.show{display:block}
+
+/* FOOTER */
+footer{background:var(--ink);padding:44px 64px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(196,160,99,.2)}
+.footer-brand{font-family:var(--script);font-size:38px;color:#fff;line-height:1}
+.footer-copy{font-size:10px;color:rgba(255,255,255,.55);letter-spacing:.1em}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65);text-decoration:none}
+.footer-links a:hover{color:#fff}
+
+@media(max-width:820px){
+  .about-section,.contact-wrap,.pd-wrap,.checkout-wrap{grid-template-columns:1fr}
+  .products-grid,.process-grid{grid-template-columns:1fr}
+  nav{padding:16px 20px;flex-wrap:wrap;gap:12px}
+  .nav-links{display:none}
+  .hero-content{padding-left:24px;padding-right:24px}
+  .hero-title{font-size:40px}
+  .section,.about-section,.values,.process,.pd-wrap,.cart-wrap,.checkout-wrap,.contact-wrap{padding-left:24px;padding-right:24px}
+  footer{flex-direction:column;gap:16px;text-align:center}
+  .cart-item{grid-template-columns:70px 1fr;grid-template-areas:"thumb name" "thumb qty" "thumb price"}
+}
+
+/* ===== PWA MOBILE HARDENING ===== */
+*{box-sizing:border-box}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg{max-width:100%;height:auto}
+button,a,input,textarea{font:inherit}
+button{min-height:44px}
+.product-card{cursor:pointer}
+@media(max-width:820px){
+  nav{min-height:64px;padding:12px 16px!important;display:flex;align-items:center;position:relative;z-index:1000}
+  .nav-brand-wrap{min-width:0;flex:1}
+  .nav-brand{font-size:28px!important;white-space:nowrap}
+  .nav-tagline{display:none}
+  .mobile-menu-btn{
+    display:flex!important;flex:0 0 42px;width:42px;height:42px;
+    padding:8px;border:1px solid rgba(255,255,255,.28);
+    background:transparent;flex-direction:column;justify-content:center;
+    gap:5px;margin-left:8px
+  }
+  .mobile-menu-btn span{display:block;width:100%;height:1px;background:#fff}
+  .nav-right{margin-left:8px!important}
+  .nav-cta{display:none!important}
+  .cart-btn{min-width:44px;min-height:44px}
+  .nav-links{
+    display:none!important;
+    position:absolute!important;left:12px!important;right:12px!important;
+    top:64px!important;z-index:1100;background:var(--ink);
+    border:1px solid rgba(196,160,99,.25);padding:6px 0;
+    flex-direction:column!important;gap:0!important
+  }
+  .nav-links.mobile-open{display:flex!important}
+  .nav-links a{display:block;padding:14px 18px!important;min-height:44px}
+
+  /* Hero: prevent title/controls collisions */
+  .hero{min-height:calc(100svh - 64px);height:auto!important}
+  .hero.small{min-height:300px;height:auto!important}
+  .hero-content{position:relative!important;padding:72px 24px 56px!important;z-index:3}
+  .hero-title{font-size:clamp(36px,10vw,54px)!important;line-height:1.02!important;
+    overflow-wrap:anywhere;word-break:normal}
+  .hero-sub{max-width:34rem;line-height:1.55!important}
+  .hero-cta,.hero-buttons,.btn-row{flex-wrap:wrap;gap:12px}
+
+  /* Sections */
+  .section,.about-section,.values,.process,.contact-wrap,.pd-wrap,.checkout-wrap,.cart-wrap{
+    padding-left:20px!important;padding-right:20px!important
+  }
+  .section-title{font-size:clamp(30px,8vw,44px)!important;line-height:1.08!important}
+  .section-label,.hero-eyebrow,.co-step{line-height:1.4}
+  .products-grid,.process-grid{grid-template-columns:1fr!important;margin-left:20px!important;margin-right:20px!important}
+  .product-info{min-width:0}
+  .product-name,.product-desc,.product-tag{overflow-wrap:anywhere}
+
+  /* Product detail */
+  .pd-wrap{gap:28px!important}
+  .pd-title{font-size:clamp(34px,9vw,48px)!important;line-height:1.05!important}
+  .pd-city,.pd-desc,.pd-specs{line-height:1.55!important}
+  .pd-options{display:flex;flex-wrap:wrap;gap:10px}
+  .pd-qty{display:flex;align-items:center;gap:12px}
+  .pd-add{width:100%;min-height:50px;white-space:normal;line-height:1.25}
+
+  /* Forms / checkout: never allow fields to squeeze text */
+  .field-row{grid-template-columns:1fr!important}
+  .field label{line-height:1.3;display:block;margin-bottom:7px}
+  .field input,.field textarea{width:100%;min-height:48px}
+  .pay-tabs{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:6px!important}
+  .pay-tab{min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}
+  .co-submit,.form-submit{width:100%;min-height:52px;white-space:normal;line-height:1.2}
+
+  /* Cart */
+  .cart-item{grid-template-columns:64px minmax(0,1fr);grid-template-areas:
+    "thumb name" "thumb qty" "thumb price"!important;gap:8px 12px!important}
+  .cart-name,.cart-meta,.cart-price{overflow-wrap:anywhere}
+  .cart-qty{display:flex;align-items:center}
+  .cart-summary-box{width:100%}
+
+  footer{padding:36px 20px!important}
+}
+@media(max-width:390px){
+  nav{padding-left:12px!important;padding-right:12px!important}
+  .nav-brand{font-size:24px!important}
+  .hero-content{padding-left:20px!important;padding-right:20px!important}
+  .hero-title{font-size:34px!important}
+  .pay-tabs{grid-template-columns:1fr!important}
+}
+@media(min-width:821px){
+  .mobile-menu-btn{display:none!important}
+}
+
+</style>
+</head>
+<body>
+
+<div class="site">
+
+<nav id="mainNav">
+  <div class="nav-brand-wrap" onclick="showPage('home')" style="cursor:pointer">
+    <span class="nav-brand">Bei Tempi<sup>®</sup></span>
+    <span class="nav-tagline">Handmade in Italy</span>
+  </div>
+  <div class="nav-links" id="mobileNavLinks">
+    <a data-page="shop" onclick="showPage('shop');return false;">Collezione</a>
+    <a data-page="atelier" onclick="showPage('atelier');return false;">Artigianato</a>
+    <a data-page="atelier" onclick="showPage('atelier');return false;">Atelier</a>
+    <a data-page="contact" onclick="showPage('contact');return false;">Contatti</a>
+  </div>
+  <button class="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Apri menu" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+<div class="nav-right">
+    <button class="nav-cta" onclick="showPage('shop')">Shop</button>
+    <button class="cart-btn" onclick="showPage('cart')" aria-label="Carrello">
+      <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a2 2 0 002 1.8h8.2a2 2 0 002-1.7L21 8H6"/><circle cx="9" cy="20" r="1.4" fill="#fff" stroke="none"/><circle cx="17" cy="20" r="1.4" fill="#fff" stroke="none"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<section id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-bg"></div><div class="hero-texture"></div><div class="hero-accent"></div>
+    <div class="hero-bag">
+      <div class="bag-shadow"></div>
+      <div class="bag-body"><div class="bag-stitch"></div></div>
+      <div class="bag-flap"></div><div class="bag-clasp"></div><div class="bag-handle"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Pelletteria Italiana dal 1987</div>
+      <h1 class="hero-title">L'arte<br>del <em>bello</em><br>senza tempo</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">Ogni borsa racconta una storia di maestria artigianale, cuoio pregiato e design che resiste al tempo — un ricordo dei bei tempi, cucito a mano per durare i tuoi.</p>
+      <button class="btn-primary" onclick="showPage('shop')">Scopri la Collezione</button>
+      <button class="btn-ghost" onclick="showPage('atelier')">↓ Scopri di più</button>
+    </div>
+  </div>
+
+  <div class="strip"><p>Spedizione gratuita in Italia · 100% pelle italiana · Produzione artigianale · Garanzia a vita</p></div>
+
+  <div class="section" style="padding-bottom:0">
+    <div class="section-row">
+      <div>
+        <div class="section-label">La Collezione</div>
+        <h2 class="section-title">Pezzi <em>iconici</em>,<br>qualità senza compromessi</h2>
+      </div>
+      <button class="link-more" onclick="showPage('shop')">Vedi tutta la collezione →</button>
+    </div>
+  </div>
+  <div class="products-grid" id="homeGrid" style="margin:40px 64px 64px"></div>
+
+  <div class="about-section">
+    <div>
+      <div class="section-label on-dark">Chi Siamo</div>
+      <h2 class="section-title on-dark">Mani <em>esperte</em>,<br>materiali <em>veri</em></h2>
+      <div class="about-text">
+        <p>BEI TEMPI nasce dalla passione per il cuoio italiano e dalla convinzione che un accessorio possa diventare un compagno di vita.</p>
+        <p>Ogni pezzo è lavorato a mano nel nostro atelier fiorentino, con le tecniche tramandate da generazioni di artigiani.</p>
+      </div>
+      <div style="margin-top:32px">
+        <button class="btn-primary" onclick="showPage('atelier')">Il Nostro Atelier</button>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-stat"><div class="stat-num">30</div><div class="stat-label">Anni di esperienza</div></div>
+      <div class="about-stat"><div class="stat-num">100%</div><div class="stat-label">Made in Italy</div></div>
+      <div class="about-stat"><div class="stat-num">12</div><div class="stat-label">Artigiani in atelier</div></div>
+      <div class="about-stat"><div class="stat-num">∞</div><div class="stat-label">Garanzia prodotto</div></div>
+    </div>
+  </div>
+
+  <div class="values">
+    <div class="value-item">
+      <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88"/><path d="M14.47 14.48L20 20"/><path d="M8.12 8.12L12 12"/></svg></div>
+      <div class="value-title">Artigianato autentico</div>
+      <div class="value-desc">Ogni borsa è cucita a mano da maestri pellettieri con decenni di esperienza. Nessuna macchina sostituirà mai il tocco umano.</div>
+    </div>
+    <div class="value-item">
+      <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 11 13 11 11"/></svg></div>
+      <div class="value-title">Materiali d'eccellenza</div>
+      <div class="value-desc">Utilizziamo solo pelli certificate di provenienza italiana, conciatura vegetale e hardware in ottone massiccio.</div>
+    </div>
+    <div class="value-item">
+      <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0115.36-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 01-15.36 6.36L3 16"/><path d="M3 21v-5h5"/></svg></div>
+      <div class="value-title">Duratura nel tempo</div>
+      <div class="value-desc">Garanzia a vita su ogni borsa. Se si rompe, la ripariamo. Perché il buono non va mai di moda.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOP ================= -->
+<section id="page-shop" class="page">
+  <div class="hero small">
+    <div class="hero-bg"></div><div class="hero-texture"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Collezione completa</div>
+      <h1 class="hero-title">La <em>Collezione</em></h1>
+    </div>
+  </div>
+  <div class="products-grid" id="shopGrid" style="margin:40px 64px 64px"></div>
+</section>
+
+<!-- ================= PRODUCT DETAIL (rendered by JS) ================= -->
+<section id="page-product" class="page">
+  <div class="pd-wrap" id="pdWrap"></div>
+</section>
+
+<!-- ================= CART ================= -->
+<section id="page-cart" class="page">
+  <div class="hero small">
+    <div class="hero-bg"></div><div class="hero-texture"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Il tuo carrello</div>
+      <h1 class="hero-title">Il Tuo <em>Carrello</em></h1>
+    </div>
+  </div>
+  <div class="cart-wrap" id="cartWrap"></div>
+</section>
+
+<!-- ================= CHECKOUT ================= -->
+<section id="page-checkout" class="page">
+  <div class="hero small">
+    <div class="hero-bg"></div><div class="hero-texture"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Ultimo passo</div>
+      <h1 class="hero-title">Il <em>Pagamento</em></h1>
+    </div>
+  </div>
+  <div class="checkout-wrap">
+    <div>
+      <div class="co-step">01 — Spedizione</div>
+      <form id="checkoutForm" onsubmit="return submitCheckout(event)">
+        <div class="field-row">
+          <div class="field"><label>Nome</label><input required placeholder="Nome"></div>
+          <div class="field"><label>Cognome</label><input required placeholder="Cognome"></div>
+        </div>
+        <div class="field"><label>Email</label><input type="email" required placeholder="nome@esempio.it"></div>
+        <div class="field"><label>Indirizzo</label><input required placeholder="Via, numero civico"></div>
+        <div class="field-row">
+          <div class="field"><label>Città</label><input required placeholder="Città"></div>
+          <div class="field"><label>CAP</label><input required placeholder="00100"></div>
+        </div>
+
+        <div class="co-divider">02 — Pagamento</div>
+        <div class="pay-tabs">
+          <div class="pay-tab selected" onclick="selectPay(this)">Carta</div>
+          <div class="pay-tab" onclick="selectPay(this)">PayPal</div>
+          <div class="pay-tab" onclick="selectPay(this)">Bonifico</div>
+        </div>
+        <div class="field"><label>Numero Carta</label><input required placeholder="•••• •••• •••• ••••" maxlength="19"></div>
+        <div class="field-row">
+          <div class="field"><label>Scadenza</label><input required placeholder="MM/AA"></div>
+          <div class="field"><label>CVC</label><input required placeholder="•••" maxlength="4"></div>
+        </div>
+
+        <button class="co-submit" type="submit">Conferma Ordine</button>
+        <div class="co-secure">🔒 Pagamento simulato — nessun dato reale viene trasmesso</div>
+      </form>
+    </div>
+    <div class="order-summary">
+      <h3>Riepilogo Ordine</h3>
+      <div id="orderLines"></div>
+      <div class="order-line"><span>Spedizione</span><span>Gratuita</span></div>
+      <div class="order-total"><span>Totale</span><span id="orderTotal">€ 0</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONFIRMATION ================= -->
+<section id="page-confirm" class="page">
+  <div class="confirm-wrap">
+    <div class="wax-seal confirm-seal"><span>BT</span></div>
+    <h1 class="confirm-title">Grazie del tuo <em>ordine</em></h1>
+    <p class="confirm-text">Il tuo pacco sarà preparato a mano nel nostro atelier di Firenze e spedito entro 3–5 giorni lavorativi. Riceverai una email di conferma a breve.</p>
+    <div class="confirm-order" id="confirmOrderNum">Ordine N. BT-000000</div>
+    <button class="btn-primary on-light" onclick="showPage('shop')">Torna alla Collezione</button>
+  </div>
+</section>
+
+<!-- ================= ATELIER ================= -->
+<section id="page-atelier" class="page">
+  <div class="hero small">
+    <div class="hero-bg"></div><div class="hero-texture"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Dal 1987, a Firenze</div>
+      <h1 class="hero-title">Il Nostro <em>Atelier</em></h1>
+    </div>
+  </div>
+  <div class="about-section" style="background:var(--parchment)">
+    <div>
+      <div class="section-label">Chi Siamo</div>
+      <h2 class="section-title">Mani <em>esperte</em>,<br>materiali <em>veri</em></h2>
+      <div class="about-text on-light">
+        <p>BEI TEMPI nasce dalla passione per il cuoio italiano e dalla convinzione che un accessorio possa diventare un compagno di vita.</p>
+        <p>Ogni pezzo è lavorato a mano nel nostro atelier fiorentino, con le tecniche tramandate da generazioni di artigiani.</p>
+      </div>
+      <div style="margin-top:32px">
+        <button class="btn-primary on-light" onclick="showPage('contact')">Prenota una Visita</button>
+      </div>
+    </div>
+    <div class="about-right on-light">
+      <div class="about-stat"><div class="stat-num">30</div><div class="stat-label">Anni di esperienza</div></div>
+      <div class="about-stat"><div class="stat-num">100%</div><div class="stat-label">Made in Italy</div></div>
+      <div class="about-stat"><div class="stat-num">12</div><div class="stat-label">Artigiani in atelier</div></div>
+      <div class="about-stat"><div class="stat-num">∞</div><div class="stat-label">Garanzia prodotto</div></div>
+    </div>
+  </div>
+  <div class="process">
+    <div class="section-label">Il Processo</div>
+    <h2 class="section-title">Dalla pelle <em>grezza</em><br>alla borsa finita</h2>
+    <div class="process-grid">
+      <div class="process-step"><div class="process-num">01</div><div class="process-title">Selezione</div><div class="process-desc">Scegliamo solo pelli italiane conciate al vegetale, ispezionate una ad una per texture e uniformità.</div></div>
+      <div class="process-step"><div class="process-num">02</div><div class="process-title">Taglio</div><div class="process-desc">Ogni pannello è tagliato a mano seguendo il verso della pelle, per ridurre gli sprechi e valorizzarne le venature.</div></div>
+      <div class="process-step"><div class="process-num">03</div><div class="process-title">Cucitura</div><div class="process-desc">Il punto sellaio, cucito a mano con ago doppio, garantisce una tenuta che dura decenni.</div></div>
+      <div class="process-step"><div class="process-num">04</div><div class="process-title">Rifinitura</div><div class="process-desc">Bordi lucidati a cera d'api, hardware montato a mano e controllo qualità finale prima della spedizione.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="page-contact" class="page">
+  <div class="hero small">
+    <div class="hero-bg"></div><div class="hero-texture"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Siamo qui per te</div>
+      <h1 class="hero-title">Contatta<br><em>l'Atelier</em></h1>
+    </div>
+  </div>
+  <div class="contact-wrap">
+    <div>
+      <div class="section-label">Scrivici</div>
+      <h2 class="section-title">Una domanda?<br>Un ordine <em>su misura</em>?</h2>
+      <form class="form" onsubmit="return submitContact(event)">
+        <div class="field"><label>Nome e Cognome</label><input required placeholder="Il tuo nome"></div>
+        <div class="field"><label>Email</label><input type="email" required placeholder="nome@esempio.it"></div>
+        <div class="field"><label>Messaggio</label><textarea rows="4" required placeholder="Scrivi qui il tuo messaggio..."></textarea></div>
+        <button class="form-submit" type="submit">Invia Messaggio</button>
+        <div class="form-thanks" id="formThanks">Grazie! Il tuo messaggio è stato inviato — ti risponderemo entro 24 ore.</div>
+      </form>
+    </div>
+    <div>
+      <div class="section-label">Il Nostro Atelier</div>
+      <h2 class="section-title">Vieni a <em>trovarci</em></h2>
+      <div class="contact-info">
+        <div class="contact-row"><div class="contact-label">Indirizzo</div><div class="contact-val">Via dei Conciatori 12, Firenze</div></div>
+        <div class="contact-row"><div class="contact-label">Telefono</div><div class="contact-val">+39 055 123 4567</div></div>
+        <div class="contact-row"><div class="contact-label">Email</div><div class="contact-val">atelier@beitempi.it</div></div>
+        <div class="contact-row"><div class="contact-label">Orari</div><div class="contact-val">Lun–Sab, 10:00–19:00</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <button class="footer-brand" onclick="showPage('home')">Bei Tempi</button>
+  <div class="footer-links">
+    <a onclick="showPage('atelier');return false;">Privacy</a>
+    <a onclick="showPage('contact');return false;">Spedizioni</a>
+    <a onclick="showPage('contact');return false;">Resi</a>
+    <a onclick="showPage('contact');return false;">Contatti</a>
+  </div>
+  <div class="footer-copy">© 2026 Bei Tempi · Firenze, Italia</div>
+</footer>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const PRODUCTS = [
+  {id:'veneziana',name:'La Veneziana',city:'Venezia',price:680,tag:'Best Seller',bg:'prod-bg-1',mb:'mb1',isNew:true,
+   short:'Pelle di vitello toscana · Cuciture a mano · Fodera in suède',
+   desc:"Ispirata ai velluti e agli ori di Venezia, La Veneziana unisce la morbidezza del vitello toscano a una struttura leggera, pensata per le giornate lunghe in città.",
+   specs:['Pelle di vitello conciata al vegetale','Cuciture a mano, punto sellaio','Fodera interna in suède naturale','32 × 24 × 12 cm','Tracolla removibile regolabile'],
+   colors:['#6B3A1F','#3A2A1C','#8A7157']},
+  {id:'milanese',name:'La Milanese',city:'Milano',price:790,tag:'Edizione Limitata',bg:'prod-bg-2',mb:'mb2',
+   short:'Pelle nappa nera · Hardware dorato · Design minimalista',
+   desc:"La Milanese porta il rigore sartoriale del capoluogo lombardo: linee pulite, nappa vellutata e un hardware dorato che non passa inosservato.",
+   specs:['Pelle nappa italiana','Hardware in ottone dorato 24K','Fodera in cotone strutturato','30 × 22 × 10 cm','Tracolla a catena removibile'],
+   colors:['#2C2C2A','#5C3018','#7A6B5A']},
+  {id:'fiorentina',name:'La Fiorentina',city:'Firenze',price:920,tag:'Signature',bg:'prod-bg-3',mb:'mb3',
+   short:'Pelle intrecciata beige · Artigianato fiorentino · Tracolla regolabile',
+   desc:"Il nostro pezzo firma, nato nello stesso atelier dove tutto è cominciato nel 1987. L'intreccio a mano richiede oltre 14 ore di lavoro artigianale.",
+   specs:['Pelle intrecciata a mano','Oltre 14 ore di lavorazione','Fodera in camoscio','34 × 26 × 13 cm','Tracolla regolabile in 3 posizioni'],
+   colors:['#7A6B5A','#5C3018','#2C2C2A']},
+  {id:'romana',name:'La Romana',city:'Roma',price:710,tag:'Nuovo Arrivo',bg:'prod-bg-4',mb:'mb4',isNew:true,
+   short:'Pelle mattone spazzolata · Rivetti in ottone · Tasca frontale',
+   desc:"Calda come il tramonto sui Fori, La Romana ha una pelle spazzolata a mano che si scurisce nel tempo, diventando più bella a ogni utilizzo.",
+   specs:['Pelle spazzolata a mano','Rivetti in ottone anticato','Tasca frontale con chiusura','31 × 23 × 11 cm','Tracolla in cuoio pieno fiore'],
+   colors:['#8C2F1D','#5C3018','#2C2C2A']},
+  {id:'genovese',name:'La Genovese',city:'Genova',price:650,tag:'Edizione Estiva',bg:'prod-bg-5',mb:'mb5',
+   short:'Pelle verde salvia · Fodera in cotone grezzo · Tracolla in corda',
+   desc:"Un omaggio al mare ligure: pelle verde salvia leggera, fodera in cotone grezzo e una tracolla in corda intrecciata come le reti dei pescatori.",
+   specs:['Pelle pieno fiore verde salvia','Fodera in cotone grezzo','Tracolla in corda intrecciata a mano','29 × 21 × 10 cm','Chiusura a fibbia in ottone'],
+   colors:['#3A4A3E','#7A6B5A','#5C3018']},
+  {id:'napoletana',name:'La Napoletana',city:'Napoli',price:850,tag:'Signature',bg:'prod-bg-6',mb:'mb6',
+   short:'Pelle testa di moro · Manico intrecciato · Interno strutturato',
+   desc:"Generosa e teatrale come Napoli stessa, con un manico intrecciato a mano e un interno strutturato in tre scomparti per chi non rinuncia a nulla.",
+   specs:['Pelle testa di moro pieno fiore','Manico intrecciato a mano','Interno in 3 scomparti','35 × 27 × 14 cm','Piedini in ottone anti-usura'],
+   colors:['#4A3A2A','#2C2C2A','#8C2F1D']}
+];
+let cart = []; // {id, qty}
+let selectedPay = 0;
+
+/* ---------- RENDER PRODUCT CARDS ---------- */
+function cardHTML(p){
+  return `<div class="product-card" onclick="openProduct('${p.id}')">
+    <div class="product-img ${p.bg}">
+      ${p.isNew?'<div class="new-badge">New</div>':''}
+      <div class="mini-bag ${p.mb}"><div class="mb-body"></div><div class="mb-flap"></div><div class="mb-clasp"></div><div class="mb-handle"></div></div>
+    </div>
+    <div class="product-info">
+      <div class="product-name">${p.name}</div>
+      <div class="product-desc">${p.short}</div>
+      <div class="product-price">€ ${p.price}</div>
+      <div class="product-tag">${p.tag}</div>
+    </div>
+  </div>`;
+}
+document.getElementById('homeGrid').innerHTML = PRODUCTS.slice(0,3).map(cardHTML).join('');
+document.getElementById('shopGrid').innerHTML = PRODUCTS.map(cardHTML).join('');
+
+/* ---------- NAVIGATION ---------- */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active-link', a.dataset.page===name));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- PRODUCT DETAIL ---------- */
+function openProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  const wrap = document.getElementById('pdWrap');
+  wrap.dataset.current = id;
+  wrap.dataset.color = 0;
+  wrap.dataset.qty = 1;
+  wrap.innerHTML = `
+    <div class="pd-gallery framed"><span class="fc2"></span><span class="fc3"></span>
+      <div class="mini-bag large ${p.mb}"><div class="mb-body"></div><div class="mb-flap"></div><div class="mb-clasp"></div><div class="mb-handle"></div></div>
+    </div>
+    <div>
+      <button class="pd-back" onclick="showPage('shop')">← Torna alla Collezione</button>
+      <div class="pd-tag">${p.tag}</div>
+      <h1 class="pd-title">${p.name}</h1>
+      <div class="pd-city">Ispirata a ${p.city}, dal ${'1987'.slice(0,4)}</div>
+      <div class="pd-price">€ ${p.price}</div>
+      <p class="pd-desc">${p.desc}</p>
+      <ul class="pd-specs">${p.specs.map(s=>`<li>${s}</li>`).join('')}</ul>
+      <div class="pd-options" id="pdSwatches">
+        ${p.colors.map((c,i)=>`<div class="swatch ${i===0?'selected':''}" style="background:${c}" onclick="selectColor(this,${i})"></div>`).join('')}
+      </div>
+      <div class="pd-qty">
+        <button onclick="changeQty(-1)">−</button><span id="pdQty">1</span><button onclick="changeQty(1)">+</button>
+      </div>
+      <button class="pd-add" onclick="addToCart('${p.id}')">Aggiungi al Carrello — € ${p.price}</button>
+      <div class="pd-added" id="pdAdded">✓ Aggiunto al carrello.</div>
+    </div>`;
+  showPage('product');
+}
+function selectColor(el,i){
+  document.querySelectorAll('#pdSwatches .swatch').forEach(s=>s.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('pdWrap').dataset.color = i;
+}
+function changeQty(d){
+  const wrap = document.getElementById('pdWrap');
+  let q = Math.max(1, parseInt(wrap.dataset.qty)+d);
+  wrap.dataset.qty = q;
+  document.getElementById('pdQty').textContent = q;
+}
+function addToCart(id){
+  const wrap = document.getElementById('pdWrap');
+  const qty = parseInt(wrap.dataset.qty)||1;
+  const existing = cart.find(c=>c.id===id);
+  if(existing) existing.qty += qty; else cart.push({id, qty});
+  updateCartCount();
+  const note = document.getElementById('pdAdded');
+  note.classList.add('show');
+  setTimeout(()=>note.classList.remove('show'), 2500);
+}
+function updateCartCount(){
+  document.getElementById('cartCount').textContent = cart.reduce((s,c)=>s+c.qty,0);
+}
+
+/* ---------- CART ---------- */
+function renderCart(){
+  const wrap = document.getElementById('cartWrap');
+  if(cart.length===0){
+    wrap.innerHTML = `<div class="cart-empty">Il tuo carrello è vuoto — al più bello tocca aspettare.</div>
+      <div style="text-align:center"><button class="btn-primary on-light" onclick="showPage('shop')">Vai alla Collezione</button></div>`;
+    return;
+  }
+  let subtotal = 0;
+  const rows = cart.map(c=>{
+    const p = PRODUCTS.find(x=>x.id===c.id);
+    subtotal += p.price*c.qty;
+    return `<div class="cart-item">
+      <div class="cart-thumb ${p.bg}"><div class="mini-bag ${p.mb}" style="transform:scale(.62)"><div class="mb-body"></div><div class="mb-flap"></div><div class="mb-clasp"></div><div class="mb-handle"></div></div></div>
+      <div>
+        <div class="cart-name">${p.name}</div>
+        <div class="cart-meta">€ ${p.price} cad.</div>
+        <div class="cart-remove" onclick="removeFromCart('${c.id}')">Rimuovi</div>
+      </div>
+      <div class="cart-qty">
+        <button onclick="cartQty('${c.id}',-1)">−</button><span>${c.qty}</span><button onclick="cartQty('${c.id}',1)">+</button>
+      </div>
+      <div class="cart-price">€ ${p.price*c.qty}</div>
+    </div>`;
+  }).join('');
+  wrap.innerHTML = rows + `
+    <div class="cart-summary"><div class="cart-summary-box">
+      <div class="cart-row"><span>Subtotale</span><span>€ ${subtotal}</span></div>
+      <div class="cart-row"><span>Spedizione</span><span>Gratuita</span></div>
+      <div class="cart-total"><span>Totale</span><span>€ ${subtotal}</span></div>
+      <button class="cart-checkout-btn" onclick="goCheckout()">Procedi al Pagamento</button>
+    </div></div>`;
+}
+function cartQty(id,d){
+  const item = cart.find(c=>c.id===id);
+  item.qty = Math.max(1, item.qty+d);
+  updateCartCount(); renderCart();
+}
+function removeFromCart(id){
+  cart = cart.filter(c=>c.id!==id);
+  updateCartCount(); renderCart();
+}
+function goCheckout(){
+  const lines = document.getElementById('orderLines');
+  let total = 0;
+  lines.innerHTML = cart.map(c=>{
+    const p = PRODUCTS.find(x=>x.id===c.id);
+    total += p.price*c.qty;
+    return `<div class="order-line"><span>${p.name} × ${c.qty}</span><span>€ ${p.price*c.qty}</span></div>`;
+  }).join('');
+  document.getElementById('orderTotal').textContent = '€ '+total;
+  showPage('checkout');
+}
+function selectPay(el){
+  document.querySelectorAll('.pay-tab').forEach(t=>t.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function submitCheckout(e){
+  e.preventDefault();
+  const orderNum = 'BT-'+Math.floor(100000+Math.random()*900000);
+  document.getElementById('confirmOrderNum').textContent = 'Ordine N. '+orderNum;
+  cart = [];
+  updateCartCount();
+  showPage('confirm');
+  return false;
+}
+
+/* ---------- CONTACT FORM ---------- */
+function submitContact(e){
+  e.preventDefault();
+  document.getElementById('formThanks').classList.add('show');
+  e.target.reset();
+  return false;
+}
+
+/* hook cart page render on nav */
+const origShow = showPage;
+showPage = function(name){
+  origShow(name);
+  if(name==='cart') renderCart();
+  closeMobileMenu();
+};
+
+function toggleMobileMenu(){
+  const menu=document.getElementById('mobileNavLinks');
+  const btn=document.querySelector('.mobile-menu-btn');
+  if(!menu) return;
+  const open=menu.classList.toggle('mobile-open');
+  if(btn) btn.setAttribute('aria-expanded',open?'true':'false');
+}
+function closeMobileMenu(){
+  const menu=document.getElementById('mobileNavLinks');
+  const btn=document.querySelector('.mobile-menu-btn');
+  if(menu) menu.classList.remove('mobile-open');
+  if(btn) btn.setAttribute('aria-expanded','false');
+}
+
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
