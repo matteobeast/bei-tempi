@@ -138,18 +138,18 @@ nav{position:relative;width:100%;display:flex;justify-content:space-between;alig
 .product-price{font-family:var(--serif);font-size:18px;color:var(--cognac);font-style:italic;font-weight:600}
 .product-tag{display:inline-block;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-deep);border:1px solid var(--gold);padding:3px 10px;margin-top:8px;font-weight:600}
 
-.mini-bag{position:relative;width:120px;height:150px}
-.mb-body{position:absolute;bottom:0;width:120px;height:130px;border-radius:6px 6px 3px 3px}
-.mb-flap{position:absolute;top:20px;width:120px;height:70px;border-radius:6px 6px 60px 60px/6px 6px 30px 30px}
-.mb-handle{position:absolute;top:0;left:50%;transform:translateX(-50%);width:50px;height:35px;border:3px solid;border-bottom:none;border-radius:30px 30px 0 0}
-.mb-clasp{position:absolute;top:80px;left:50%;transform:translateX(-50%);width:18px;height:12px;border-radius:2px;background:linear-gradient(to bottom,#D4A843,#B8892E)}
-.mb1 .mb-body{background:linear-gradient(135deg,#5C3018,#8B5030)}.mb1 .mb-flap{background:linear-gradient(150deg,#7A4428,#9B5C38)}.mb1 .mb-handle{border-color:#6B3A1F}
-.mb2 .mb-body{background:linear-gradient(135deg,#2C2C2A,#4A4A46)}.mb2 .mb-flap{background:linear-gradient(150deg,#3A3A36,#555550)}.mb2 .mb-handle{border-color:#2C2C2A}
-.mb3 .mb-body{background:linear-gradient(135deg,#7A6B5A,#A89178)}.mb3 .mb-flap{background:linear-gradient(150deg,#8A7B6A,#B09888)}.mb3 .mb-handle{border-color:#7A6B5A}
-.mb4 .mb-body{background:linear-gradient(135deg,#8C2F1D,#B3552F)}.mb4 .mb-flap{background:linear-gradient(150deg,#9C3F27,#C36B3F)}.mb4 .mb-handle{border-color:#8C2F1D}
-.mb5 .mb-body{background:linear-gradient(135deg,#3A4A3E,#5C7062)}.mb5 .mb-flap{background:linear-gradient(150deg,#455A4A,#6C8272)}.mb5 .mb-handle{border-color:#3A4A3E}
-.mb6 .mb-body{background:linear-gradient(135deg,#4A3A2A,#6B5236)}.mb6 .mb-flap{background:linear-gradient(150deg,#5A4534,#7B6244)}.mb6 .mb-handle{border-color:#4A3A2A}
-.mini-bag.large{width:200px;height:250px;transform:scale(1.5)}
+.bag-svg{width:150px;height:auto;display:block;filter:drop-shadow(0 10px 14px rgba(30,18,8,.25));transition:transform .35s ease}
+.product-card:hover .bag-svg{transform:translateY(-4px) scale(1.03)}
+.bag-svg-lg{width:270px}
+.bag-svg-cart{width:64px}
+.bag-svg-hero{width:230px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+
+/* PRODUCT DETAIL — richer, textured gallery instead of a flat gradient block */
+.pd-gallery{background:
+   radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 55%),
+   linear-gradient(160deg,#EDE1CC,#D8BE95)}
+.pd-gallery::before{content:'';position:absolute;inset:0;opacity:.4;
+  background-image:repeating-linear-gradient(115deg,transparent,transparent 3px,rgba(120,90,50,.05) 3px,rgba(120,90,50,.05) 6px)}
 
 /* BADGES */
 .new-badge{position:absolute;top:16px;right:16px;background:var(--terracotta);color:#fff;font-size:9px;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;font-weight:600}
@@ -191,6 +191,11 @@ nav{position:relative;width:100%;display:flex;justify-content:space-between;alig
 .pd-gallery{background:linear-gradient(160deg,#EDE1CC,#D8BE95);min-height:520px;display:flex;align-items:center;justify-content:center;position:relative}
 .pd-back{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-deep);display:inline-flex;align-items:center;gap:6px;margin-bottom:24px;font-weight:600}
 .pd-back:hover{color:var(--terracotta)}
+
+/* BACK BUTTON — shown on every inner page's dark hero, restores previous page via history */
+.back-btn{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.72);display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;font-weight:600;background:none;border:none;padding:0}
+.back-btn:hover{color:var(--gold)}
+.back-btn svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none}
 .pd-tag{display:inline-block;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-deep);border:1px solid var(--gold);padding:4px 12px;margin-bottom:16px;font-weight:600}
 .pd-title{font-family:var(--serif);font-size:44px;color:var(--ink);font-weight:500;line-height:1.05}
 .pd-city{font-family:var(--serif);font-style:italic;color:var(--cognac);font-size:15px;margin-top:6px}
@@ -415,11 +420,7 @@ button{min-height:44px}
 <section id="page-home" class="page active">
   <div class="hero">
     <div class="hero-bg"></div><div class="hero-texture"></div><div class="hero-accent"></div>
-    <div class="hero-bag">
-      <div class="bag-shadow"></div>
-      <div class="bag-body"><div class="bag-stitch"></div></div>
-      <div class="bag-flap"></div><div class="bag-clasp"></div><div class="bag-handle"></div>
-    </div>
+    <div class="hero-bag" id="heroBag"></div>
     <div class="hero-content">
       <div class="hero-eyebrow">Pelletteria Italiana dal 1987</div>
       <h1 class="hero-title">L'arte<br>del <em>bello</em><br>senza tempo</h1>
@@ -487,6 +488,7 @@ button{min-height:44px}
   <div class="hero small">
     <div class="hero-bg"></div><div class="hero-texture"></div>
     <div class="hero-content">
+      <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>Indietro</button>
       <div class="hero-eyebrow">Collezione completa</div>
       <h1 class="hero-title">La <em>Collezione</em></h1>
     </div>
@@ -504,6 +506,7 @@ button{min-height:44px}
   <div class="hero small">
     <div class="hero-bg"></div><div class="hero-texture"></div>
     <div class="hero-content">
+      <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>Indietro</button>
       <div class="hero-eyebrow">Il tuo carrello</div>
       <h1 class="hero-title">Il Tuo <em>Carrello</em></h1>
     </div>
@@ -516,6 +519,7 @@ button{min-height:44px}
   <div class="hero small">
     <div class="hero-bg"></div><div class="hero-texture"></div>
     <div class="hero-content">
+      <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>Indietro</button>
       <div class="hero-eyebrow">Ultimo passo</div>
       <h1 class="hero-title">Il <em>Pagamento</em></h1>
     </div>
@@ -576,6 +580,7 @@ button{min-height:44px}
   <div class="hero small">
     <div class="hero-bg"></div><div class="hero-texture"></div>
     <div class="hero-content">
+      <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>Indietro</button>
       <div class="hero-eyebrow">Dal 1987, a Firenze</div>
       <h1 class="hero-title">Il Nostro <em>Atelier</em></h1>
     </div>
@@ -616,6 +621,7 @@ button{min-height:44px}
   <div class="hero small">
     <div class="hero-bg"></div><div class="hero-texture"></div>
     <div class="hero-content">
+      <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>Indietro</button>
       <div class="hero-eyebrow">Siamo qui per te</div>
       <h1 class="hero-title">Contatta<br><em>l'Atelier</em></h1>
     </div>
@@ -695,12 +701,91 @@ const PRODUCTS = [
 let cart = []; // {id, qty}
 let selectedPay = 0;
 
+/* ---------- LEATHER PALETTES (per product, used by the SVG bag illustration) ---------- */
+const BAG_COLORS = {
+  mb1:{bodyA:'#5C3018',bodyB:'#B3763F',flapA:'#7A4428',flapB:'#C68A56',handle:'#4A2412',metal:'gold'},
+  mb2:{bodyA:'#232320',bodyB:'#5A5A54',flapA:'#333330',flapB:'#6A6A62',handle:'#161614',metal:'gold'},
+  mb3:{bodyA:'#6E5D49',bodyB:'#C4AC8C',flapA:'#7E6C57',flapB:'#D2BB9C',handle:'#5A4A38',metal:'gold'},
+  mb4:{bodyA:'#7A2213',bodyB:'#D07A48',flapA:'#8C3018',flapB:'#DE8E5C',handle:'#5C1A0E',metal:'antique'},
+  mb5:{bodyA:'#33422F',bodyB:'#8CA085',flapA:'#40523C',flapB:'#9CB294',handle:'#26311F',metal:'gold'},
+  mb6:{bodyA:'#3A2C1C',bodyB:'#8A6E4E',flapA:'#4A3826',flapB:'#987A58',handle:'#28200F',metal:'antique'}
+};
+
+/* ---------- SIGNATURE BAG ILLUSTRATION (SVG) ----------
+   Replaces the old flat CSS shapes with a properly drawn, shaded bag:
+   gradient leather panels, stitched seams, a brushed-brass turn-lock,
+   a stitched handle and a soft contact shadow — plus a small embossed
+   "BT" monogram so every product image feels intentional and on-brand. */
+function bagSVG(mbClass, opts={}){
+  const c = BAG_COLORS[mbClass] || BAG_COLORS.mb1;
+  const uid = mbClass + '-' + Math.random().toString(36).slice(2,8);
+  const cls = 'bag-svg' + (opts.size ? ' bag-svg-'+opts.size : '');
+  const metalTop = c.metal==='antique' ? '#E9C486' : '#F6E3AE';
+  const metalMid = c.metal==='antique' ? '#A9762E' : '#CBA047';
+  const metalDeep = c.metal==='antique' ? '#6E4A1C' : '#8A6526';
+  return `<svg class="${cls}" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrazione borsa in pelle">
+  <defs>
+    <linearGradient id="body-${uid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${c.bodyB}"/><stop offset="55%" stop-color="${c.bodyA}"/><stop offset="100%" stop-color="${c.bodyA}"/>
+    </linearGradient>
+    <linearGradient id="flap-${uid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${c.flapB}"/><stop offset="60%" stop-color="${c.flapA}"/><stop offset="100%" stop-color="${c.flapA}"/>
+    </linearGradient>
+    <linearGradient id="side-${uid}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity=".28"/><stop offset="18%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="82%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="sheen-${uid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff" stop-opacity=".28"/><stop offset="35%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="clasp-${uid}" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="${metalTop}"/><stop offset="55%" stop-color="${metalMid}"/><stop offset="100%" stop-color="${metalDeep}"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="100" cy="204" rx="60" ry="8" fill="#000" opacity=".24"/>
+
+  <!-- handle -->
+  <path d="M64 48 C64 8 136 8 136 48" fill="none" stroke="${c.handle}" stroke-width="8" stroke-linecap="round"/>
+  <path d="M64 48 C64 8 136 8 136 48" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="8" stroke-linecap="round" transform="translate(0,2.5)"/>
+  <path d="M64 48 C64 8 136 8 136 48" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.4" transform="translate(0,-2)"/>
+  <circle cx="64" cy="49" r="4.5" fill="${c.handle}"/><circle cx="136" cy="49" r="4.5" fill="${c.handle}"/>
+
+  <!-- body -->
+  <path d="M30 86 Q30 73 44 71 L156 71 Q170 73 170 86 L164 186 Q163 197 152 197 L48 197 Q37 197 36 186 Z" fill="url(#body-${uid})" stroke="rgba(0,0,0,.3)" stroke-width="1"/>
+  <path d="M30 86 Q30 73 44 71 L156 71 Q170 73 170 86 L164 186 Q163 197 152 197 L48 197 Q37 197 36 186 Z" fill="url(#side-${uid})"/>
+  <path d="M30 86 Q30 73 44 71 L156 71 Q170 73 170 86 L166 110 L34 110 Z" fill="url(#sheen-${uid})"/>
+
+  <!-- corner stitching -->
+  <path d="M38 88 Q38 79 46 77 L154 77 Q162 79 162 88 L157 182 Q156 191 148 191 L52 191 Q44 191 43 182 Z" fill="none" stroke="rgba(255,238,205,.4)" stroke-width="1" stroke-dasharray="3 3.4"/>
+  <path d="M56 78 L52 190" stroke="rgba(0,0,0,.16)" stroke-width="1"/>
+  <path d="M144 78 L148 190" stroke="rgba(0,0,0,.16)" stroke-width="1"/>
+
+  <!-- flap -->
+  <path d="M34 86 Q34 61 100 59 Q166 61 166 86 L159 130 Q100 150 41 130 Z" fill="url(#flap-${uid})" stroke="rgba(0,0,0,.3)" stroke-width="1"/>
+  <path d="M41 88 Q41 68 100 66 Q159 68 159 88" fill="none" stroke="rgba(255,238,205,.4)" stroke-width="1" stroke-dasharray="3 3.4"/>
+  <path d="M34 86 Q34 61 100 59 Q166 61 166 86 L163 96 Q100 78 37 96 Z" fill="url(#sheen-${uid})" opacity=".6"/>
+
+  <!-- turn-lock -->
+  <rect x="84" y="98" width="32" height="21" rx="4.5" fill="url(#clasp-${uid})" stroke="${metalDeep}" stroke-width="1"/>
+  <circle cx="100" cy="108.5" r="5.4" fill="${metalDeep}"/>
+  <circle cx="98.3" cy="106.8" r="1.6" fill="${metalTop}" opacity=".9"/>
+
+  <!-- front pocket seam -->
+  <path d="M50 160 Q100 172 150 160" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+  <path d="M50 160 Q100 172 150 160" fill="none" stroke="rgba(255,238,205,.3)" stroke-width="1" stroke-dasharray="3 3.4" transform="translate(0,-1.4)"/>
+
+  <!-- monogram -->
+  <text x="100" y="182" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="600" font-size="13" fill="rgba(255,240,210,.4)">BT</text>
+</svg>`;
+}
+
 /* ---------- RENDER PRODUCT CARDS ---------- */
 function cardHTML(p){
   return `<div class="product-card" onclick="openProduct('${p.id}')">
     <div class="product-img ${p.bg}">
       ${p.isNew?'<div class="new-badge">New</div>':''}
-      <div class="mini-bag ${p.mb}"><div class="mb-body"></div><div class="mb-flap"></div><div class="mb-clasp"></div><div class="mb-handle"></div></div>
+      ${bagSVG(p.mb)}
     </div>
     <div class="product-info">
       <div class="product-name">${p.name}</div>
@@ -712,13 +797,22 @@ function cardHTML(p){
 }
 document.getElementById('homeGrid').innerHTML = PRODUCTS.slice(0,3).map(cardHTML).join('');
 document.getElementById('shopGrid').innerHTML = PRODUCTS.map(cardHTML).join('');
+document.getElementById('heroBag').innerHTML = bagSVG('mb3', {size:'hero'});
 
-/* ---------- NAVIGATION ---------- */
-function showPage(name){
+/* ---------- NAVIGATION (with a real back-history stack) ---------- */
+let currentPage = 'home';
+let navHistory = [];
+function showPage(name, fromBack){
+  if(!fromBack && name !== currentPage) navHistory.push(currentPage);
+  currentPage = name;
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
   document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active-link', a.dataset.page===name));
   window.scrollTo({top:0,behavior:'smooth'});
+}
+function goBack(){
+  const prev = navHistory.pop() || 'home';
+  showPage(prev, true);
 }
 
 /* ---------- PRODUCT DETAIL ---------- */
@@ -730,10 +824,10 @@ function openProduct(id){
   wrap.dataset.qty = 1;
   wrap.innerHTML = `
     <div class="pd-gallery framed"><span class="fc2"></span><span class="fc3"></span>
-      <div class="mini-bag large ${p.mb}"><div class="mb-body"></div><div class="mb-flap"></div><div class="mb-clasp"></div><div class="mb-handle"></div></div>
+      ${bagSVG(p.mb, {size:'lg'})}
     </div>
     <div>
-      <button class="pd-back" onclick="showPage('shop')">← Torna alla Collezione</button>
+      <button class="pd-back" onclick="goBack()">← Torna alla Collezione</button>
       <div class="pd-tag">${p.tag}</div>
       <h1 class="pd-title">${p.name}</h1>
       <div class="pd-city">Ispirata a ${p.city}, dal ${'1987'.slice(0,4)}</div>
@@ -789,7 +883,7 @@ function renderCart(){
     const p = PRODUCTS.find(x=>x.id===c.id);
     subtotal += p.price*c.qty;
     return `<div class="cart-item">
-      <div class="cart-thumb ${p.bg}"><div class="mini-bag ${p.mb}" style="transform:scale(.62)"><div class="mb-body"></div><div class="mb-flap"></div><div class="mb-clasp"></div><div class="mb-handle"></div></div></div>
+      <div class="cart-thumb ${p.bg}">${bagSVG(p.mb, {size:'cart'})}</div>
       <div>
         <div class="cart-name">${p.name}</div>
         <div class="cart-meta">€ ${p.price} cad.</div>
